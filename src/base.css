@@ -1,0 +1,33 @@
+:root {
+  --void: #04070a; --night: #0b1416; --fog: #8fa3a8; --bone: #eae3d2;
+  --blood: #e0170f; --blood-dk: #8d0c07; --gold: #d9a441; --eye: #f2fbff;
+  --serif: "IM Fell English", Georgia, "Times New Roman", serif;
+  --sc: "IM Fell English", Georgia, "Times New Roman", serif;
+  --scratch: "Metal Mania", Impact, "Arial Narrow", sans-serif;
+  --pixel: "Pixelify Sans", "Courier New", monospace;
+  --px: 0; --py: 0; --mx: 50vw; --my: 50vh;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { background: var(--void); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 70px; }
+html.in-village, html.in-village body { overflow: hidden; height: 100%; }
+body {
+  background: var(--void); color: var(--bone); font-family: var(--serif);
+  font-size: 19px; line-height: 1.6; overflow-x: hidden; -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; }
+img { max-width: 100%; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.fog { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* the curtain used when crossing between the website and the village */
+.curtain { position: fixed; inset: 0; z-index: 1000; background: #000; opacity: 0; pointer-events: none; transition: opacity .7s ease; }
+.curtain.on { opacity: 1; pointer-events: auto; }
+.curtain.flash { background: #cfe0ff; transition: none; opacity: 1; }
+
+/* One button system: every button on the site and in the village shares this base.
+   Variants only change colour, never the font, height or weight. */
+.btn-blood, .btn-line, .enter-sm, .hud-btn, .toggle, .arr, .rail-btn { font-family: var(--scratch); font-weight: 400; letter-spacing: .03em; line-height: 1; min-height: 46px; }

@@ -1,0 +1,8 @@
+let ac,mg,snd=true;
+function initAudio(){try{ac=new(window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.connect(ac.destination);const g=ac.createGain();g.gain.value=.07;g.connect(mg);[52,55.4].forEach(f=>{const o=ac.createOscillator();o.frequency.value=f;o.connect(g);o.start();});}catch(e){}}
+function noise(d,type,f0,f1,v){if(!ac||!snd)return;const t=ac.currentTime,b=ac.createBuffer(1,ac.sampleRate*d,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();n.buffer=b;f.type=type;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);n.connect(f);f.connect(g);g.connect(mg);n.start(t);}
+function tone(f0,f1,d,v,type){if(!ac||!snd)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(mg);o.start(t);o.stop(t+d);}
+const creak=()=>{noise(2.4,"bandpass",160,540,.55);tone(70,45,2,.15,"sawtooth");},thunder=()=>noise(2.4,"lowpass",320,40,.9),thud=()=>tone(90,28,.9,.9,"sine"),scream=()=>{noise(.9,"highpass",700,3200,.8);tone(900,80,.7,.5,"sawtooth");},knock=()=>noise(.25,"lowpass",400,80,.7);
+export function stopAudio(){try{ac&&ac.close();}catch(e){}ac=null;mg=null;}
+export function setSound(v){snd=v;if(mg)mg.gain.value=v?1:0;}
+export{initAudio,noise,tone,creak,thunder,thud,scream,knock};
